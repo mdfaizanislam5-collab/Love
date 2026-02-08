@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me? 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg,#ff4d6d,#ff9a9e);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:white;
+}
+
+.card{
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:400px;
+}
+
+h1{
+  font-size:2rem;
+  margin-bottom:20px;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:8px;
+  font-size:1rem;
+  cursor:pointer;
+  margin:10px;
+}
+
+.yes{
+  background:#25D366;
+  color:white;
+}
+
+.no{
+  background:#ff1e56;
+  color:white;
+  position:absolute;
+}
+
+.result{
+  margin-top:20px;
+  font-size:1.2rem;
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+.heart{
+  position:fixed;
+  animation: float 6s linear infinite;
+  font-size:20px;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+.music{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#ff1e56;
+  padding:12px;
+  border-radius:50px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="music" onclick="toggleMusic()">🎵</div>
+
+<div class="card">
+  <h1>Do you love me? 💘</h1>
+
+  <button class="yes" onclick="yesClick()">YES 💖</button>
+  <button class="no" id="noBtn">NO 😅</button>
+
+  <div id="result" class="result"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.left = Math.random()*80 + "%";
+  noBtn.style.top = Math.random()*80 + "%";
+});
+
+function yesClick(){
+  document.getElementById("result").innerHTML =
+  "I knew Guii you would say that, (～￣▽￣)～ 💕";
+
+  shareWhatsApp();
+}
+
+function shareWhatsApp(){
+  const text = `💖 Do you love me? 💖
+
+I knew Guii you would say that, (～￣▽￣)～
+
+Open this 👉 ${window.location.href}`;
+
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+
+setInterval(()=>{
+  const h = document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+let play=false;
+const music=document.getElementById("music");
+function toggleMusic(){
+  play ? music.pause() : music.play();
+  play=!play;
+}
+</script>
+
+</body>
+</html>
